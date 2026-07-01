@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phantom X - Online Multiplayer</title>
+  <style>
+    /* ... كل التنسيقات السابقة ... */
+    
+    /* ===== AUTH SCREEN ===== */
+    #authScreen, #teamScreen {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 10000;
+    }
+    
+    #authScreen input {
+      padding: 10px;
+      margin: 5px;
+      width: 250px;
+      background: #111;
+      border: 1px solid #0ff;
+      color: #fff;
+      border-radius: 4px;
+    }
+    
+    #authScreen button, #teamScreen button {
+      padding: 10px 30px;
+      margin: 5px;
+      background: #0ff;
+      color: #000;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    
+    #authScreen button:hover, #teamScreen button:hover {
+      transform: scale(1.05);
+    }
+    
+    .team-btn {
+      padding: 20px 40px;
+      font-size: 20px;
+      border-radius: 8px;
+      border: 2px solid #fff;
+      margin: 10px;
+    }
+    
+    #policeBtn { background: #00f; color: #fff; }
+    #criminalBtn { background: #f00; color: #fff; }
+    
+    /* ===== HUD UPDATES ===== */
+    .hud-value.wanted { color: #f00; font-size: 18px; letter-spacing: 2px; }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading">
+    <div class="loader"></div>
+    <div id="loadingText">Loading...</div>
+  </div>
+  
+  <!-- Auth Screen -->
+  <div id="authScreen">
+    <h1 style="color:#0ff;">PHANTOM X</h1>
+    <p style="color:#888;margin-bottom:20px;">Sign in to continue</p>
+    <input type="email" id="emailInput" placeholder="Email">
+    <input type="password" id="passwordInput" placeholder="Password">
+    <button id="loginBtn">Login</button>
+    <button id="signupBtn">Sign Up</button>
+    <button id="googleBtn">Sign in with Google</button>
+  </div>
+  
+  <!-- Team Selection -->
+  <div id="teamScreen" style="display:none;">
+    <h2 style="color:#fff;">Choose Your Side</h2>
+    <button class="team-btn" id="policeBtn">👮 POLICE</button>
+    <button class="team-btn" id="criminalBtn">🦹 CRIMINAL</button>
+  </div>
+  
+  <!-- Game Canvas -->
+  <canvas id="gameCanvas"></canvas>
+  
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div id="status">Connecting...</div>
+    <div class="top-controls">
+      <button class="top-btn" id="scoreboardBtn">TAB</button>
+      <button class="top-btn" id="settingsBtn">Settings</button>
+    </div>
+  </div>
+  
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-line">
+      <span class="hud-label">Weather:</span>
+      <span class="hud-value" id="hudWeather">Clear</span>
+    </div>
+    <div class="hud-line">
+      <span class="hud-label">Wanted:</span>
+      <span class="hud-value wanted" id="hudWanted"></span>
+    </div>
+    <div class="hud-line">
+      <span class="hud-label">Team:</span>
+      <span class="hud-value" id="hudTeam">Civilian</span>
+    </div>
+    <div class="hud-line">
+      <span class="hud-label">Drone:</span>
+      <span class="hud-value" id="hudDrone">Ready</span>
+    </div>
+    <div class="hud-line">
+      <span class="hud-label">Radio:</span>
+      <span class="hud-value" id="hudRadio">Squad [1-5]</span>
+    </div>
+    <div class="hud-line">
+      <span class="hud-label">Cloak:</span>
+      <span class="hud-value off" id="hudCloak">OFF [F]</span>
+    </div>
+    <div class="hud-line">
+      <span class="hud-label">Voice:</span>
+      <span class="hud-value off" id="hudVoice">OFF [V]</span>
+    </div>
+    <div class="hud-line">
+      <span class="hud-label">Ping:</span>
+      <span class="hud-value" id="hudPing">-- ms</span>
+    </div>
+  </div>
+  
+  <!-- Minimap -->
+  <canvas id="minimap"></canvas>
+  
+  <!-- Scoreboard -->
+  <div id="scoreboard">
+    <h3>SCOREBOARD</h3>
+    <div class="score-row header">
+      <span>Player</span>
+      <span>Kills</span>
+      <span>Heists</span>
+      <span>Wanted</span>
+    </div>
+    <div id="scoreboardContent"></div>
+  </div>
+  
+  <!-- Settings Panel -->
+  <div id="settingsPanel">
+    <!-- ... نفس الإعدادات السابقة مع إضافة إعدادات جديدة ... -->
+  </div>
+  
+  <!-- Subtitle Container -->
+  <div id="subtitleContainer"></div>
+  
+  <!-- Module Entry Point -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
